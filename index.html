@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F4D3A">
+<script>try{var t=localStorage.getItem("ea_theme");if(!t){var h=new Date().getHours();t=h>=6&&h<17?"day":"night"}document.documentElement.dataset.t=t}catch(e){document.documentElement.dataset.t="day"}</script>
+<title>EA Cafe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lalezar@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5/700.css">
+<style>
+:root{--g:#14614A;--g2:#1C7356;--p:#FF4F9A;--pl:#FFC4DD;--bg:#FFE6F0;--mint:#CDEFDC;--ink:#123F31;--sub:#557A6B;--card:#FFFFFF;--onbg:#FFF6F9}
+:root[data-t="night"]{--g:#123F31;--g2:#8FDDB6;--p:#FF5FA5;--pl:#FFB8D6;--bg:#081A14;--mint:#B5E6CC;--ink:#F6E9EF;--sub:#A9CBBB;--card:#17302A;--onbg:#FFF6F9;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:110px}
+h1,h2,h3,.disp{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+[hidden]{display:none!important}
+.w{max-width:760px;margin:auto;padding-inline:20px}
+header{background:var(--g);color:var(--onbg);padding-top:18px;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Lalezar,sans-serif;font-size:28px;direction:ltr}
+.logo b{color:var(--p);font-weight:400}
+nav a{color:var(--onbg);text-decoration:none;font-weight:700;margin-inline-start:16px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:34px}
+h1{font-size:clamp(44px,11vw,82px)}
+h1 span{color:var(--p);display:block}
+.hero p{color:var(--mint);font-size:18px;margin:8px 0 20px}
+.pill{display:inline-block;background:var(--p);color:#2a0715;font-weight:700;padding:12px 26px;border-radius:99px;text-decoration:none}
+.stamp{width:min(34vw,210px);flex:none;animation:spin 24s linear infinite}
+.cup{position:relative;flex:none;display:grid;place-items:center}
+.cup i{position:absolute;font-style:normal;font-size:clamp(40px,10vw,66px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding-top:50px;scroll-margin-top:10px}
+h2{font-size:44px;text-align:center}
+h2:after{content:"";display:block;width:74px;height:9px;margin:2px auto 22px;border-radius:9px;background:var(--p)}
+h3{font-size:26px;color:var(--g2);margin:22px 0 4px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #0f4d3a1f}
+.em{font-size:27px;width:48px;height:48px;border-radius:50%;background:var(--pl);display:grid;place-items:center;flex:none}
+.nm{font-weight:700;font-size:18px}
+.dots{flex:1;border-bottom:3px dotted var(--p);min-width:14px;align-self:center}
+.pr{font-family:Lalezar,sans-serif;font-size:22px;white-space:nowrap}
+.act{width:104px;display:flex;justify-content:flex-end;align-items:center;gap:8px;flex:none}
+.rb{width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font-size:21px;line-height:1;flex:none}
+.rb.m{background:var(--pl);color:var(--g)}
+.q{font-weight:700;min-width:18px;text-align:center}
+@media(max-width:480px){.dots{visibility:hidden}.nm{font-size:16px;line-height:1.35}.em{width:40px;height:40px;font-size:22px}.row{gap:8px}}
+.club{background:var(--g);color:var(--onbg);margin-top:56px;padding:40px 0;border-radius:44px 44px 0 0}
+.club h2{color:var(--pl)}
+.club .note{color:var(--mint);font-size:14px;margin-top:16px;text-align:center}
+details{border-bottom:1px dashed #ffffff44}
+summary{display:flex;align-items:center;gap:12px;padding:16px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .disp{font-size:25px;flex:1}
+summary .tag{background:var(--p);color:#2a0715;border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px}
+details ul{padding:0 24px 8px;color:var(--mint)}
+details .pill{margin:4px 0 18px}
+footer a{color:var(--pl)}
+footer{background:var(--g);color:var(--mint);text-align:center;padding:10px 20px 30px;font-size:14px}
+.bar{position:fixed;inset-inline:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:720px;margin:auto;background:var(--p);color:#2a0715;border-radius:99px;padding:10px 10px 10px 10px;padding-inline-start:24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px #0f4d3a55;font-weight:700;z-index:5}
+.bar button{background:var(--g);color:#fff;border-radius:99px;padding:11px 26px;font-weight:700}
+dialog{margin:auto;border:0;border-radius:30px;background:var(--bg);color:var(--ink);width:min(94vw,500px);max-height:90dvh;padding:24px}
+dialog::backdrop{background:#062a1fbb}
+.x{float:left;width:36px;height:36px;border-radius:50%;background:var(--pl);font-weight:700}
+dialog h3{margin:0 0 12px;font-size:30px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;background:var(--card);border:2px solid var(--pl);border-radius:16px;padding:10px 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:10px;border-radius:99px;background:var(--card);border:2px solid var(--pl)}
+.seg input:checked+span{background:var(--g);border-color:var(--g);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--p)}
+.sum{margin:16px 0;border-top:2px dashed var(--p);padding-top:10px}
+.sum div{display:flex;justify-content:space-between}
+.sum .t{font-family:Lalezar,sans-serif;font-size:26px}
+.big{display:block;width:100%;text-align:center;background:var(--g);color:#fff;border-radius:99px;padding:14px;font-weight:700;text-decoration:none;margin-top:10px}
+.big.alt{background:var(--pl);color:var(--g)}
+.warn{background:var(--card);border:2px solid var(--p);border-radius:18px;padding:12px 16px;margin:10px 0}
+header{padding-bottom:22px;border-radius:0 0 34px 34px}
+.on-home header{padding-bottom:74px;border-radius:0 0 50% 50%/0 0 56px 56px}
+body:not(.on-home) .hero{display:none}
+.on-home footer{margin-top:40px;padding-top:30px}
+.on-admin .bar{display:none}
+nav a.on{border-bottom:3px solid var(--p)}
+body{display:flex;flex-direction:column;min-height:100vh}
+body.on-home,body.on-menu,body.on-admin,body.on-orders{padding-bottom:110px}
+main{flex:1}
+.on-club .club{margin-top:24px}
+#pwMsg{color:#b00045;font-weight:700;margin-top:8px}
+.card{margin-bottom:20px}
+.row .price{width:82px;flex:none;padding:6px 10px;text-align:center}
+.on-admin main,.on-orders main{display:none}
+#offer{background:var(--p);color:#2a0715;text-align:center;font-weight:700;padding:7px 14px}
+.logo{display:flex;align-items:center;gap:6px;color:var(--onbg);text-decoration:none;direction:ltr}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.about{text-align:center;max-width:560px;margin:16px auto;font-size:17px}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
+.ln select{width:auto;padding:4px 10px;font-size:14px}
+.row{transition:transform .2s}.row:hover{transform:translateX(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:14px}
+.item{background:var(--card);border-radius:110px 110px 26px 26px;padding:10px 10px 14px;text-align:center;display:flex;flex-direction:column;box-shadow:0 10px 26px #0f4d3a14;border:2px solid transparent;transition:transform .25s,border-color .25s}
+.item:hover{transform:translateY(-6px)}.item.sel{border-color:var(--p)}
+.arch{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--pl) 70%);display:grid;place-items:center;font-size:clamp(52px,15vw,76px);container-type:inline-size}
+.arch span{transition:transform .35s}.item:hover .arch span{transform:scale(1.15) rotate(-8deg)}
+.item h4{font-size:17px;line-height:1.4;margin-top:10px}
+.item p{font-size:13px;color:var(--sub);flex:1}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-inline:4px}
+.price b{font-family:Lalezar,sans-serif;font-weight:400;font-size:28px}
+.foot .act{width:auto;margin-inline-start:auto}
+.chips{position:sticky;top:0;z-index:3;display:flex;justify-content:center;gap:8px;padding:10px 0;background:var(--bg);flex-wrap:wrap}
+.chips button{background:var(--card);border:2px solid var(--pl);border-radius:99px;padding:6px 16px;font-weight:700}
+.chips button:hover{background:var(--g);border-color:var(--g);color:#fff}
+.cat{display:flex;align-items:center;gap:12px;margin:26px 0 14px;scroll-margin-top:70px}
+.cat:after{content:"";flex:1;border-bottom:3px dotted var(--p)}
+.club{padding-bottom:30px}
+#plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;margin-top:10px}
+.tier{position:relative;background:var(--card);color:var(--ink);border-radius:28px;text-align:center;display:flex;flex-direction:column;padding-bottom:18px;transition:transform .25s}
+.tier:hover{transform:translateY(-6px)}
+.top{color:#0f3d2e;background:var(--pl);border-radius:28px 28px 0 0;padding:20px 14px 14px}
+.t2 .top{background:var(--mint)}.t3 .top,.t4 .top{background:var(--p);color:#2a0715}
+.t4{outline:4px solid var(--p)}
+.medal{font-size:44px;display:block;line-height:1.2}
+.tier h3{margin:4px 0;color:inherit}
+.cost b{font-family:Lalezar,sans-serif;font-weight:400;font-size:40px}
+.cutline{border-top:3px dashed var(--g);margin:0 16px;position:relative;opacity:.35}
+.cutline:before,.cutline:after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--g)}
+.cutline:before{right:-29px}.cutline:after{left:-29px}
+.disc{font-family:Lalezar,sans-serif;font-size:54px;color:#d92d70;margin-top:10px;line-height:1.2}.disc small{font-size:20px}
+.tier ul{list-style:none;padding:0 16px;flex:1}
+.tier li{padding:7px 0;border-bottom:1px solid #0f4d3a1c;font-size:14px}
+.join{margin:14px 16px 0;background:var(--g);color:#fff;border-radius:99px;padding:12px;font-weight:700}
+.flag{position:absolute;top:-13px;inset-inline-start:16px;background:var(--g);color:#fff;border-radius:99px;padding:2px 14px;font-size:13px;font-weight:700}
+footer{margin-top:40px;background:none!important;padding:0!important}
+.wave{display:block;width:100%;height:56px;fill:var(--g);margin-bottom:-1px}
+.fbody{background:var(--g);color:var(--mint);padding:6px 0 22px;font-size:15px}
+.fcup{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--pl);display:grid;place-items:center;font-size:32px}
+.fname{font-family:Lalezar,sans-serif;font-size:36px;color:var(--onbg);direction:ltr}.fname b{color:var(--p);font-weight:400}
+.fnav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0}
+.fnav a{border:1px solid #bfe8cf55;border-radius:99px;padding:5px 16px;text-decoration:none;color:var(--onbg)}
+.fnav a:hover{background:var(--p);border-color:var(--p);color:#2a0715}
+.small{margin-top:16px;font-weight:700;color:var(--pl)}
+.places{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.places span{background:var(--card)fff14;border-radius:99px;padding:3px 12px;font-size:13px}
+.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px dashed #bfe8cf44;margin-top:20px;padding-top:12px;font-size:13px}
+body.on-home,body.on-menu,body.on-admin,body.on-orders,body.on-club{padding-bottom:0}
+body:has(.bar:not([hidden])):not(.on-admin) .fbody{padding-bottom:100px}
+.cats{display:grid;gap:16px}
+.cats a{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--onbg);background:var(--g);border-radius:999px;padding:12px 12px;padding-inline-end:26px;font-size:24px;transition:transform .25s}
+.cats a:nth-child(3n+2){background:var(--p);color:#2a0715}
+.cats a:nth-child(3n){background:var(--mint);color:var(--g)}
+.cats a:hover{transform:scale(1.02)}
+.ce{width:92px;height:92px;flex:none;border-radius:50%;background:var(--pl);display:grid;place-items:center;font-size:48px}
+.cn{flex:1;font-family:Lalezar,sans-serif;font-size:32px;line-height:1.3}
+.cn small{display:block;font-family:Tajawal,sans-serif;font-size:14px}
+.chips a{background:var(--card);border:2px solid var(--pl);border-radius:99px;padding:5px 14px;font-weight:700;text-decoration:none;color:var(--ink)}
+.chips a.on{background:var(--g);border-color:var(--g);color:#fff}
+.gap{margin-top:46px}
+.quick{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--g);font-weight:700}
+.quick span{width:88px;height:88px;border-radius:50%;background:var(--card);border:3px solid var(--p);display:grid;place-items:center;font-size:42px;transition:transform .25s}
+.quick a:hover span{transform:scale(1.08) rotate(-6deg)}
+.vip{margin-top:46px;background:var(--g);color:var(--onbg);border:4px solid var(--p);border-radius:32px;text-align:center;padding:26px 20px}
+.vm{font-size:52px}.vip h3{color:var(--pl);margin:0;font-size:36px}.vip p{color:var(--mint);margin:8px auto 18px;max-width:420px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.steps div{background:var(--card);border-radius:24px;padding:20px;text-align:center}
+.steps b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:var(--p);font-family:Lalezar,sans-serif;font-size:24px;font-weight:400}
+.steps h4{font-size:19px}
+#closed{background:var(--p);color:#2a0715;text-align:center;font-weight:700;padding:8px}
+@media(max-width:560px){nav{flex-wrap:wrap;justify-content:center;gap:8px}}
+@media(max-width:420px){nav a{margin-inline-start:10px;font-size:14px}.logo{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.stamp{animation:none}html{scroll-behavior:auto}}
+.tier li{border-color:#8884}
+#theme{border:1px solid #ffffff55;border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px;color:var(--onbg);margin-inline-start:12px}
+body,header,.item,.tier,dialog{transition:background-color .4s,color .4s}
+.hello{margin-top:28px;background:var(--card);border-radius:28px;padding:18px;text-align:center;font-weight:700;font-size:18px;box-shadow:0 10px 26px #0002}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.moods button{background:var(--card);border-radius:22px;padding:14px 4px;font-weight:700;border:2px solid transparent;font-size:14px;transition:transform .2s}
+.moods span{display:block;font-size:36px}
+.moods button:hover{transform:translateY(-4px)}.moods button.on{border-color:var(--p)}
+.pick{margin-top:14px;background:var(--card);color:var(--ink);border:2px dashed var(--p);border-radius:22px;padding:16px;text-align:center;font-weight:700}
+.pick button{margin-top:10px}
+.spin{margin-top:46px;background:var(--g);color:var(--onbg);border-radius:32px;padding:24px 18px;text-align:center}
+.spin h3{color:var(--pl);margin:0 0 14px}
+.reels{display:flex;justify-content:center;align-items:center;gap:14px;font-size:30px;margin-bottom:16px}
+.reels div{width:104px;height:104px;border-radius:26px;background:var(--pl);border:4px solid var(--p);display:grid;place-items:center;font-size:52px}
+.spinning div{animation:shake .16s linear infinite}
+@keyframes shake{50%{transform:translateY(7px) scale(.95)}}
+.budget{background:var(--card);border-radius:28px;padding:20px;text-align:center}
+.budget output{font-family:Lalezar,sans-serif;font-size:44px;color:var(--p)}
+.budget input{accent-color:var(--p);padding:0;border:0;background:none}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;border-top:1px dashed #8886;padding:10px 0;font-weight:700}
+.opt .pill{padding:7px 18px;flex:none}
+@media(max-width:420px){.moods{grid-template-columns:repeat(2,1fr)}}
+[data-t=night] .rb:not(.m),[data-t=night] .join,[data-t=night] .big:not(.alt),[data-t=night] .chips a.on{background:var(--p);border-color:var(--p);color:#2a0715}
+header{border-bottom:8px solid var(--p)}
+#p-home h2,h2{color:var(--ink)}
+.hello,.vip .pill{background:var(--p);color:#2a0715}
+.spin{background:var(--p);color:#2a0715}.spin h3{color:#2a0715}
+.spin .pill{background:var(--g);color:#fff}
+.spin .pick{border-color:var(--g)}.spin .pick .pill{background:var(--p);color:#2a0715}
+.moods button{border-color:var(--pl)}.moods button.on{background:var(--p);border-color:var(--p);color:#2a0715}
+.budget,.steps div,.item{border:2px solid var(--pl)}
+.item.sel{border-color:var(--p);border-width:3px}
+[data-t=night] .budget,[data-t=night] .steps div,[data-t=night] .item,[data-t=night] .moods button{border-color:#ff5fa566}
+.wave{fill:var(--p)}
+.fbody{border-top:0;background:linear-gradient(var(--p) 0 10px,var(--g) 10px)}
+/* الصباحي: فاتح ومشمس، الرأس بينك */
+[data-t=day]{--bg:#FFFBF4}
+[data-t=day] header{background:linear-gradient(160deg,#FFD9E9,#FF9CC6);color:#0F3D2E;border-bottom-color:var(--g)}
+[data-t=day] header nav a,[data-t=day] header .logo,[data-t=day] #theme,[data-t=day] .hero p{color:#0F3D2E}
+[data-t=day] #theme{border-color:#0F3D2E66;background:#fff9}
+[data-t=day] .logo b,[data-t=day] h1 span{color:#fff;text-shadow:0 2px 0 #14614A}
+[data-t=day] .logo path[fill="none"]{stroke:#14614A}
+[data-t=day] header .pill{background:var(--g);color:#fff}
+[data-t=day] nav a.on{border-color:var(--g)}
+[data-t=day] #offer{background:var(--g);color:#fff}
+[data-t=day] .wave{fill:#FF9CC6}
+[data-t=day] .fbody{background:#FF9CC6;color:#0F3D2E}
+[data-t=day] .fname,[data-t=day] .fnav a,[data-t=day] .small,[data-t=day] .base a{color:#0F3D2E}
+[data-t=day] .fname b{color:#fff}
+[data-t=day] .fnav a{border-color:#0F3D2E55;background:#fff8}
+[data-t=day] .places span{background:#fff9}
+[data-t=day] .base{border-color:#0F3D2E44}
+/* المسائي: غامق وبينك منوّر */
+[data-t=night]{--bg:#05100C}
+[data-t=night] header{background:radial-gradient(circle at 20% 70%,#ff5fa533,transparent 45%),#0A1D16;box-shadow:0 6px 30px #ff5fa555}
+[data-t=night] h1 span,[data-t=night] .logo b{text-shadow:0 0 18px #ff5fa5}
+[data-t=night] h2{text-shadow:0 0 16px #ff5fa588}
+[data-t=night] .stamp{filter:drop-shadow(0 0 18px #ff5fa5aa)}
+[data-t=night] .fbody{background:linear-gradient(var(--p) 0 3px,#0A1D16 3px)}
+[data-t=night] .wave{fill:#0A1D16}
+[data-t=day] header .logo path:not([fill="none"]){fill:#14614A}
+[data-t=day] header .logo text{fill:#fff;text-shadow:none}
+</style>
+</head>
+<body>
+<div id="offer" hidden></div>
+<header><div class="w">
+  <nav><a class="logo" href="#home" aria-label="EA Cafe"><svg viewBox="0 0 64 56" width="46" height="40" aria-hidden="true"><path d="M20 3c-4 4 4 6 0 11M31 1c-4 4 4 7 0 13" fill="none" stroke="#FF5C9D" stroke-width="3" stroke-linecap="round"/><path d="M6 19h42v17a17 17 0 0 1-17 17h-8A17 17 0 0 1 6 36Z" fill="#FFD3E4"/><path d="M48 23h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#FFD3E4" stroke-width="5"/><text x="27" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#0F4D3A">EA</text></svg><span>EA <b>Cafe</b></span></a><div><a href="#home">الرئيسية</a><a href="#menu">المنيو</a><a href="#club">الاشتراكات</a><a href="#orders">طلباتي</a><button id="theme" type="button"></button></div></nav>
+  <div class="hero">
+    <div><h1>روقانك<span>على مزاجك</span></h1><p>شاي وقهوة وحلويات وبيتزا، استلام أو دليفري.</p><a class="pill" href="#menu">اطلب دلوقتي ↓</a></div>
+    <div class="cup" aria-hidden="true">
+      <svg class="stamp" viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#FFD3E4"/><circle cx="100" cy="100" r="62" fill="#FF5C9D"/><path id="c" d="M100 100m-79 0a79 79 0 1 1 158 0a79 79 0 1 1-158 0" fill="none"/><text font-size="19" font-weight="700" fill="#0F4D3A" direction="ltr"><textPath href="#c" textLength="490">EA CAFE ✿ EA CAFE ✿ EA CAFE ✿</textPath></text></svg>
+      <i id="cupI">☕</i>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<section id="p-home" class="w">
+  <div class="hello" id="hello"></div>
+
+  <h2 class="gap">مزاجك إيه دلوقتي؟</h2>
+  <div class="moods" id="moods"></div>
+  <div class="pick" id="moodRes" aria-live="polite" hidden></div>
+
+  <div class="spin">
+    <h3>محتار؟ لف العجلة 🎰</h3>
+    <div class="reels"><div id="r1">☕</div><b>+</b><div id="r2">🍪</div></div>
+    <button class="pill" id="spinBtn">لف يا حظ</button>
+    <div class="pick" id="spinRes" aria-live="polite" hidden></div>
+  </div>
+
+  <h2 class="gap">معاك كام؟ 💸</h2>
+  <div class="budget">
+    <output id="budV"></output>
+    <input type="range" id="bud" min="10" max="60" step="5" value="30" aria-label="الميزانية بالجنيه">
+    <div id="budRes"></div>
+  </div>
+
+  <div class="vip"><span class="vm" aria-hidden="true">💎</span><h3>كبير القعدة</h3><p id="vipTxt"></p><a class="pill" href="#club">شوف العضوية</a></div>
+  <h2 class="gap">اطلب في 3 خطوات</h2>
+  <div class="steps">
+    <div><b>1</b><h4>اختار</h4><p>من المشروبات أو الحلويات أو البيتزا.</p></div>
+    <div><b>2</b><h4>ابعت</h4><p>اكتب اسمك ورقمك، وابعت الطلب على واتساب.</p></div>
+    <div><b>3</b><h4>روّق</h4><p>استلم من الكافيه، أو يوصلك لمكانك.</p></div>
+  </div>
+  <h2 class="gap">عن EA Cafe</h2>
+  <p class="about">EA Cafe مكان للروقان: شاي وقهوة ونسكافيه، وكيكة وكوكيز في المج، وبيتزا ميكروويف. اختار طلبك، وابعته على واتساب، واستلمه أو يوصلك لحد مكانك.</p>
+</section>
+<section id="p-menu" class="w" hidden><h2 id="mTitle">المنيو</h2><div class="chips" id="chips"></div><div id="list"></div></section>
+<section id="p-club" class="club" hidden><div class="w"><h2>عضوية EA</h2><div id="plans"></div>
+  <p class="note">الاشتراك أسبوعي وبيتفعّل لما الكافيه يأكده على واتساب. اطلب بنفس رقم التليفون علشان الخصم والمجاني يتحسبولك. الأكلة: أي صنف من الحلويات والبيتزا.</p></div></section>
+</main>
+<section id="p-orders" class="w" hidden><h2>طلباتي</h2><div id="hist"></div></section>
+<section id="p-admin" class="w" hidden>
+  <h2>إدارة المنتجات</h2>
+  <form id="login" class="card">
+    <label for="pw">كلمة السر</label><input id="pw" type="password" required autocomplete="current-password" dir="ltr">
+    <div id="pwMsg" role="alert"></div>
+    <button class="big">دخول</button>
+  </form>
+  <div id="panel" hidden>
+  <form id="add" class="card">
+    <label for="an">اسم المنتج</label><input id="an" required maxlength="50">
+    <label for="ap">السعر بالجنيه</label><input id="ap" type="number" min="1" max="10000" required>
+    <label for="ad">وصف قصير</label><input id="ad" maxlength="60">
+    <label for="ae">إيموجي</label><input id="ae" maxlength="8" placeholder="🧃">
+    <label for="ac">القسم (اختار أو اكتب قسم جديد)</label><input id="ac" list="cats" required maxlength="30"><datalist id="cats"></datalist>
+    <button class="big">إضافة المنتج</button>
+  </form>
+  <form id="sets" class="card">
+    <h3>إعدادات الموقع</h3>
+    <label for="s_wa">رقم واتساب الكافيه</label><input id="s_wa" type="tel" dir="ltr" placeholder="01012345678">
+    <label for="s_offer">نص العرض (بيظهر فوق)</label><input id="s_offer" maxlength="90">
+    <label for="s_disc">خصم عام %</label><input id="s_disc" type="number" min="0" max="90">
+    <label><input id="s_open" type="checkbox" style="width:auto"> الكافيه مفتوح</label>
+    <button class="big">حفظ الإعدادات</button><div id="sMsg" role="status"></div>
+  </form>
+  <div id="alist"></div>
+  <div class="warn">التعديلات هنا بتظهر على جهازك بس. علشان الزباين يشوفوها: نزّل الملف المحدّث وارفعه مكان القديم.</div>
+  <button class="big" id="dl">نزّل الملف المحدّث</button>
+  <button class="big alt" id="lock">خروج من الإدارة</button>
+  </div>
+</section>
+<footer>
+  <svg class="wave" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V35C150 0 300 0 450 30s300 40 450 10 220-35 300-15v45Z"/></svg>
+  <div class="fbody"><div class="w">
+    <div class="fcup" aria-hidden="true">☕</div>
+    <div class="fname">EA <b>Cafe</b></div>
+    <p>روقانك على مزاجك</p>
+    <div class="fnav"><a href="#home">الرئيسية</a><a href="#menu">المنيو</a><a href="#club">الاشتراكات</a><a href="#orders">طلباتي</a></div>
+    <a class="pill" id="fwa" target="_blank" rel="noopener" hidden>💬 كلمنا على واتساب</a>
+    <p class="small">التوصيل لـ</p><div class="places" id="places"></div>
+    <div class="base"><span>© 2026 EA Cafe</span><a href="#admin">إدارة المنتجات</a></div>
+  </div></div>
+</footer>
+<div class="bar" id="bar" hidden><span id="barTxt" aria-live="polite"></span><button onclick="checkout()">كمّل الطلب</button></div>
+<dialog id="dlg"></dialog>
+
+<script type="application/json" id="set-data">{"wa":"","open":true,"discount":0,"offer":""}</script>
+<script type="application/json" id="menu-data">[["المشروبات",[["tea","شاي",10,"🍵","شاي سخن على مزاجك"],["milktea","شاي بلبن",15,"🥛","شاي باللبن"],["minttea","شاي بالنعناع",15,"🌿","شاي بنعناع منعش"],["coffee","قهوة",15,"☕","قهوة تظبط الدماغ"],["nescafe","نسكافيه",15,"🫖","نسكافيه سخن"]]],["الحلويات",[["mugcake","كيكة المج",15,"🍰","كيكة دافية في مج"],["mugcookie","كوكيز مج",15,"🍪","كوكيز في مج"]]],["البيتزا",[["pizza1","بيتزا ميكروويف (توست واحد)",10,"🍕","توست واحد بالميكروويف"],["pizza2","بيتزا ميكروويف (توستين)",15,"🍕","توستين بالميكروويف"]]]]</script>
+<script>
+/* ===== إعدادات EA Cafe (غيّر من هنا) ===== */
+/* رقم الواتساب وفتح الكافيه والعرض بيتعدلوا من صفحة الإدارة */
+const LOCATIONS=[["الصالة",5],["أوضة التكييف",10],["الأوضة الصغيرة",5],["الأوضة الكبيرة",5],["البلكونة",5]];
+const PLANS=[
+ ["الشحات","🥉",10,10,0,0],
+ ["المستور","🥈",30,20,"مشروب مجاني في الأسبوع",0],
+ ["المعلم","🥇",60,30,"مشروبين مجانيين في الأسبوع","أكلة مجانية في الأسبوع"],
+ ["السلطان","👑",100,40,"مشروبين مجانيين في الأسبوع","أكلتين مجانيتين في الأسبوع"],
+ ["كبير القعدة","💎",150,50,"3 مشاريب مجانية في الأسبوع","3 أكلات مجانية في الأسبوع"]
+];
+/* ========================================= */
+const $=id=>document.getElementById(id);
+/* نسخة الصفحة الأصلية، بنستخدمها لما ننزّل الملف المحدّث */
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const BASE=$("menu-data").textContent;
+let MENU=JSON.parse(BASE);
+try{const d=JSON.parse(localStorage.getItem("ea_menu"));if(d&&d.base===BASE)MENU=d.menu}catch(e){}
+let ITEMS=MENU.flatMap(g=>g[1]);
+const SBASE=$("set-data").textContent;
+let SET=JSON.parse(SBASE);
+try{const d=JSON.parse(localStorage.getItem("ea_set"));if(d&&d.base===SBASE)SET=d.set}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const latin=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+let cart={};
+try{const s=JSON.parse(localStorage.getItem("ea_cart"))||{};ITEMS.forEach(([id])=>{if(s[id]>0)cart[id]=s[id]|0})}catch(e){}
+const lines=()=>ITEMS.filter(i=>cart[i[0]]);
+const subtotal=()=>lines().reduce((s,i)=>s+i[2]*cart[i[0]],0);
+const off=()=>Math.round(subtotal()*SET.discount/100);
+const isDrink=i=>MENU.some(g=>g[0]==="المشروبات"&&g[1].includes(i));
+const opt=i=>{const x=$("sg_"+i[0]);return x?` (${x.value})`:""};
+const ctl=([id,n])=>!SET.open?"":(cart[id]?`<button class="rb m" onclick="chg('${id}',-1)" aria-label="أقل ${esc(n)}">−</button><span class="q">${cart[id]}</span>`:"")+`<button class="rb" onclick="chg('${id}',1)" aria-label="أضف ${esc(n)}">+</button>`;
+const card=i=>`<article class="item${cart[i[0]]?" sel":""}"><div class="arch" aria-hidden="true"><span>${esc(i[3])}</span></div><h4>${esc(i[1])}</h4><p>${esc(i[4]||"")}</p><div class="foot"><span class="price"><b>${i[2]}</b> ج</span><span class="act">${ctl(i)}</span></div></article>`;
+let sec=-1; // القسم المفتوح، -1 = صفحة الأقسام
+function draw(){
+  const g=MENU[sec];
+  $("mTitle").textContent=g?g[0]:"المنيو";
+  $("chips").innerHTML=g?`<a href="#menu">→ كل الأقسام</a>`+MENU.map((x,k)=>`<a href="#menu-${k}" class="${k===sec?"on":""}">${esc(x[1][0][3])} ${esc(x[0])}</a>`).join(""):"";
+  $("list").innerHTML=g?`<div class="grid">${g[1].map(card).join("")}</div>`:`<div class="cats">${MENU.map((x,k)=>`<a href="#menu-${k}"><span class="ce" aria-hidden="true">${esc(x[1][0][3])}</span><span class="cn">${esc(x[0])}<small>عدد الأصناف: ${x[1].length}</small></span><span aria-hidden="true">←</span></a>`).join("")}</div>`;
+  const n=lines().reduce((s,i)=>s+cart[i[0]],0);
+  $("bar").hidden=!n;$("barTxt").textContent=`${n} في طلبك • ${subtotal()} جنيه`;
+}
+function chg(id,d){
+  cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];
+  try{localStorage.setItem("ea_cart",JSON.stringify(cart))}catch(e){}
+  draw();
+}
+function open_(html){const d=$("dlg");d.innerHTML=`<button class="x" onclick="dlg.close()" aria-label="إغلاق">✕</button>`+html;if(!d.open)d.showModal()}
+const who=`<label for="nm">الاسم</label><input id="nm" required autocomplete="name"><label for="ph">رقم الموبايل</label><input id="ph" required type="tel" inputmode="tel" autocomplete="tel" oninput="this.value=latin(this.value)" pattern="01[0-9]{9}" title="11 رقم يبدأ بـ 01" dir="ltr">`;
+function checkout(){
+  if(!SET.open||!lines().length)return;
+  open_(`<h3>طلبك</h3><div>${lines().map(i=>`<div class="ln"><span>${cart[i[0]]} × ${esc(i[1])}</span>${isDrink(i)?`<select id="sg_${i[0]}" aria-label="سكر ${esc(i[1])}"><option>سكر مظبوط</option><option>سكر زيادة</option><option>سكر خفيف</option><option>من غير سكر</option></select>`:""}</div>`).join("")}</div>
+  <form id="f" onsubmit="send(event)">${who}
+  <label>الاستلام</label><div class="seg"><label><input type="radio" name="t" value="استلام" checked onchange="sum()"><span>استلام (مجاني)</span></label><label><input type="radio" name="t" value="دليفري" onchange="sum()"><span>دليفري</span></label></div>
+  <div id="locW" hidden><label for="loc">مكان التوصيل</label><select id="loc" onchange="sum()"><option value="">اختار المكان</option>${LOCATIONS.map(([n,f])=>`<option value="${n}">${n} (+${f} ج)</option>`).join("")}</select></div>
+  <label for="no">ملاحظات</label><textarea id="no" rows="2" placeholder="سكر زيادة، من غير سكر..."></textarea>
+  <div class="sum" id="sm"></div><button class="big">تأكيد الطلب</button></form>`);
+  sum();
+}
+const isDel=()=>$("f").t.value==="دليفري";
+const fee=()=>isDel()?((LOCATIONS.find(l=>l[0]===$("loc").value)||[0,0])[1]):0;
+function sum(){
+  $("locW").hidden=!isDel();$("loc").required=isDel();
+  $("sm").innerHTML=`<div><span>المنتجات</span><span>${subtotal()} ج</span></div>${off()?`<div><span>خصم ${SET.discount}%</span><span>-${off()} ج</span></div>`:""}${isDel()?`<div><span>التوصيل</span><span>${fee()?fee()+" ج":"حسب المكان"}</span></div>`:""}<div class="t"><span>الإجمالي</span><span>${subtotal()-off()+fee()} ج</span></div>`;
+}
+const num=()=>100+Math.floor(Math.random()*900);
+function send(e){
+  e.preventDefault();
+  const n=num(),name=$("nm").value.trim(),del=isDel(),L=[`*طلب جديد #${n}* - EA Cafe`,"──────────",`الاسم: ${name}`,`التليفون: ${$("ph").value}`,`النوع: *${del?"دليفري":"استلام"}*`];
+  if(del)L.push(`المكان: *${$("loc").value}*`);
+  L.push("──────────","*الطلبات:*",...lines().map(i=>`• ${cart[i[0]]} × ${i[1]}${opt(i)}`),"──────────",`المنتجات: ${subtotal()} ج`);
+  if(off())L.push(`خصم ${SET.discount}%: -${off()} ج`);
+  if(fee())L.push(`التوصيل: ${fee()} ج`);
+  L.push(`*الإجمالي: ${subtotal()-off()+fee()} ج*`);
+  const note=$("no").value.trim();if(note)L.push(`ملاحظات: ${note}`);
+  const h=history_();h.unshift({n,time:Date.now(),total:subtotal()-off()+fee(),cart:{...cart},text:lines().map(i=>cart[i[0]]+" × "+i[1]).join("، ")});
+  try{localStorage.setItem("ea_orders",JSON.stringify(h.slice(0,20)))}catch(e){}
+  done(name,L.join("\n"),true);
+}
+function done(name,msg,order){
+  const url="https://wa.me/"+SET.wa+"?text="+encodeURIComponent(msg);
+  open_(`<h3>خطوة أخيرة يا ${esc(name)}!</h3><div class="warn"><b>لسه ما وصلش لينا.</b><br>افتح واتساب من الزرار ده ودوس إرسال.</div>
+  <a class="big" href="${url}" target="_blank" rel="noopener">ابعت على واتساب</a>
+  <button class="big alt" id="cp">انسخ الرسالة</button>
+  ${order?`<button class="big alt" onclick="cart={};chg('x',0);dlg.close()">بعتّه، فضّي الطلب</button>`:""}`);
+  $("cp").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(msg).then(()=>$("cp").textContent="اتنسخت ✓").catch(()=>{});
+}
+const perks=p=>[`خصم ${p[3]}% على الطلبات`,p[4],p[5]].filter(Boolean);
+$("plans").innerHTML=PLANS.map((p,k)=>`<article class="tier t${k}">${k===4?'<span class="flag">مميزة ✨</span>':""}<div class="top"><span class="medal" aria-hidden="true">${p[1]}</span><h3>${p[0]}</h3><div class="cost"><b>${p[2]}</b> ج <small>/ الأسبوع</small></div></div><div class="cutline"></div><div class="disc">${p[3]}<small>% خصم</small></div><ul>${perks(p).map(x=>`<li>${x}</li>`).join("")}</ul>${SET.open?`<button class="join" onclick="join(${k})">اشترك في ${p[0]}</button>`:""}</article>`).join("");
+function join(k){
+  const p=PLANS[k];
+  open_(`<h3>اشتراك ${p[0]}</h3><p>${p[2]} جنيه في الأسبوع</p><form onsubmit="sub(event,${k})">${who}<button class="big">تأكيد الاشتراك</button></form>`);
+}
+function sub(e,k){
+  e.preventDefault();const p=PLANS[k],name=$("nm").value.trim();
+  done(name,[`*طلب جديد #${num()}* - EA Cafe`,"──────────",`الاسم: ${name}`,`التليفون: ${$("ph").value}`,"النوع: *اشتراك*","──────────","*الطلبات:*",`• 1 × اشتراك ${p[0]} (أسبوع)`,`   (${perks(p).join(" + ")})`,`*الإجمالي: ${p[2]} ج*`].join("\n"),false);
+}
+function save(){
+  ITEMS=MENU.flatMap(g=>g[1]);
+  Object.keys(cart).forEach(id=>{if(!ITEMS.some(i=>i[0]===id))delete cart[id]});
+  try{localStorage.setItem("ea_menu",JSON.stringify({base:BASE,menu:MENU}))}catch(e){}
+  draw();drawAdmin();
+}
+function drawAdmin(){
+  $("cats").innerHTML=MENU.map(g=>`<option value="${esc(g[0])}">`).join("");
+  $("alist").innerHTML=MENU.map((g,a)=>`<h3>${esc(g[0])}</h3>`+g[1].map((i,b)=>`<div class="row"><span class="em">${esc(i[3])}</span><span class="nm">${esc(i[1])}</span><span class="dots"></span><input class="price" type="number" min="1" value="${i[2]}" aria-label="سعر ${esc(i[1])}" onchange="setPrice(${a},${b},this)"><button class="rb m" onclick="del(${a},${b})" aria-label="مسح ${esc(i[1])}">✕</button></div>`).join("")).join("");
+}
+function setPrice(a,b,el){const v=Math.round(+el.value);if(v>0)MENU[a][1][b][2]=v;save()}
+function del(a,b){
+  if(!confirm("تمسح "+MENU[a][1][b][1]+"؟"))return;
+  MENU[a][1].splice(b,1);if(!MENU[a][1].length)MENU.splice(a,1);save();
+}
+$("add").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("an").value.trim(),price=Math.round(+$("ap").value),cat=$("ac").value.trim();
+  if(!name||!cat||!(price>0))return;
+  let g=MENU.find(x=>x[0]===cat);if(!g)MENU.push(g=[cat,[]]);
+  g[1].push(["p"+Date.now(),name,price,$("ae").value.trim()||"✨",$("ad").value.trim()]);
+  e.target.reset();save();
+};
+$("dl").onclick=()=>{
+  const data=JSON.stringify(MENU).replace(/</g,"\\u003c");
+  const out=SRC.replace(/(<script type="application\/json" id="set-data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+JSON.stringify(SET).replace(/</g,"\\u003c")+b).replace(/(<script type="application\/json" id="menu-data">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
+  const l=document.createElement("a");l.href=URL.createObjectURL(new Blob([out],{type:"text/html"}));l.download="index.html";l.click();
+};
+function history_(){try{return JSON.parse(localStorage.getItem("ea_orders"))||[]}catch(e){return[]}}
+function drawHist(){
+  const h=history_();
+  $("hist").innerHTML=h.length?h.map((o,k)=>`<div class="row"><span class="nm">#${o.n} • ${o.total} ج<small>${new Date(o.time).toLocaleDateString("ar-EG")} • ${esc(o.text)}</small></span><span class="dots"></span>${SET.open?`<button class="pill" onclick="again(${k})">اطلبه تاني</button>`:""}</div>`).join("")+`<p class="about">الطلبات المحفوظة على الجهاز ده. حالة الطلب اسأل عنها على واتساب.</p>`:`<p class="about">لسه مفيش طلبات من الجهاز ده.</p>`;
+}
+function again(k){
+  cart={};const c=history_()[k].cart;ITEMS.forEach(([id])=>{if(c[id]>0)cart[id]=c[id]});
+  if(!lines().length)return;
+  draw();location.hash="menu";
+}
+function fillSet(){$("s_wa").value=SET.wa;$("s_open").checked=SET.open;$("s_disc").value=SET.discount;$("s_offer").value=SET.offer}
+function banner(){
+  const v=PLANS[PLANS.length-1];$("vipTxt").textContent=`خصم ${v[3]}% على طلباتك، و${v[4]} و${v[5]}. ${v[2]} ج في الأسبوع.`;
+  $("fwa").hidden=!SET.wa;$("fwa").href="https://wa.me/"+SET.wa;
+  $("places").innerHTML=LOCATIONS.map(l=>`<span>${l[0]} · ${l[1]} ج</span>`).join("");
+  const t=!SET.open?"الكافيه مقفول دلوقتي":[SET.offer,SET.discount?`خصم ${SET.discount}% على المنيو`:""].filter(Boolean).join(" • ");
+  $("offer").hidden=!t;$("offer").textContent=t;
+}
+$("sets").onsubmit=e=>{
+  e.preventDefault();
+  SET={wa:latin($("s_wa").value).replace(/\D/g,"").replace(/^0(?=1)/,"20"),open:$("s_open").checked,discount:Math.min(90,Math.max(0,Math.round(+$("s_disc").value)||0)),offer:$("s_offer").value.trim()};
+  try{localStorage.setItem("ea_set",JSON.stringify({base:SBASE,set:SET}))}catch(e){}
+  fillSet();banner();draw();$("sMsg").textContent="اتحفظ ✓ (نزّل الملف المحدّث علشان يوصل للزباين)";
+};
+const PAGES=["home","menu","club","orders","admin"];
+let unlocked=false;
+/* بصمة كلمة السر، علشان ما تبقاش مكتوبة صريحة في الملف */
+function hash(t){let a=2166136261,b=5381;for(const c of t){a=Math.imul(a^c.charCodeAt(0),16777619)>>>0;b=(Math.imul(b,33)+c.charCodeAt(0))>>>0}return a.toString(16)+"-"+b.toString(16)}
+const PASS="2fa4b01-8ea244b3";
+function showAdmin(){$("login").hidden=unlocked;$("panel").hidden=!unlocked;if(unlocked){drawAdmin();fillSet()}}
+$("login").onsubmit=e=>{
+  e.preventDefault();
+  unlocked=hash($("pw").value)===PASS;
+  $("pwMsg").textContent=unlocked?"":"كلمة السر غلط";
+  if(unlocked)$("pw").value="";
+  showAdmin();
+};
+$("lock").onclick=()=>{unlocked=false;location.hash="home"};
+function route(){
+  let p=location.hash.slice(1);
+  const m=p.match(/^menu-(\d+)$/);sec=m&&MENU[+m[1]]?+m[1]:-1;if(m)p="menu";
+  if(!PAGES.includes(p))p="home";
+  draw();
+  PAGES.forEach(n=>$("p-"+n).hidden=n!==p);
+  document.body.className="on-"+p;
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p));
+  if(p==="admin")showAdmin();
+  if(p==="orders")drawHist();
+  scrollTo({top:0,behavior:"instant"});
+}
+addEventListener("hashchange",route);
+/* ===== الشكل الصباحي والمسائي ===== */
+const paintTheme=()=>{const n=document.documentElement.dataset.t==="night";$("cupI").textContent=n?"🌙":"☀️";$("theme").textContent=n?"☀️ صباحي":"🌙 مسائي";
+  document.querySelector('meta[name="theme-color"]').content=n?"#123F31":"#14614A"};
+$("theme").onclick=()=>{const d=document.documentElement;d.dataset.t=d.dataset.t==="night"?"day":"night";try{localStorage.setItem("ea_theme",d.dataset.t)}catch(e){}paintTheme();hello()};
+/* ===== حاجات ممتعة ===== */
+function hello(){
+  const n=document.documentElement.dataset.t==="night";
+  $("hello").textContent=n?"🌙 مساء الروقان، القعدة دلوقتي ليها طعم تاني":"☀️ صباح الفل، ابدأ يومك بحاجة تظبط مزاجك";
+}
+const drinkG=()=>MENU.find(g=>g[0]==="المشروبات")||MENU[0];
+const snacks=()=>MENU.filter(g=>g!==drinkG()).flatMap(g=>g[1]);
+const any=a=>a[Math.floor(Math.random()*a.length)];
+function show(el,title,items){
+  el.hidden=false;
+  el.innerHTML=`<div>${title}</div><div>${items.map(i=>esc(i[3]+" "+i[1])).join(" + ")} • ${items.reduce((s,i)=>s+i[2],0)} ج</div>${SET.open?`<button class="pill">ضيفهم لطلبي</button>`:""}`;
+  const b=el.querySelector("button");if(b)b.onclick=()=>{items.forEach(i=>chg(i[0],1));b.textContent="اتضافوا ✓";b.disabled=true};
+}
+const MOODS=[["😴","نعسان","coffee","mugcookie"],["😌","رايق","minttea","mugcake"],["😋","جعان","tea","pizza2"],["🥳","فرحان","nescafe","mugcake"]];
+$("moods").innerHTML=MOODS.map((m,k)=>`<button type="button" data-k="${k}"><span>${m[0]}</span>${m[1]}</button>`).join("");
+$("moods").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;const m=MOODS[b.dataset.k];
+  [...$("moods").children].forEach(x=>x.classList.toggle("on",x===b));
+  const items=[m[2],m[3]].map(id=>ITEMS.find(i=>i[0]===id)).filter(Boolean);
+  if(items.length)show($("moodRes"),"يبقى ده ليك:",items);
+};
+$("spinBtn").onclick=()=>{
+  const d=drinkG()[1],f=snacks();if(!d.length||!f.length)return;
+  const btn=$("spinBtn"),box=document.querySelector(".reels");btn.disabled=true;$("spinRes").hidden=true;box.classList.add("spinning");
+  const t=setInterval(()=>{$("r1").textContent=any(d)[3];$("r2").textContent=any(f)[3]},90);
+  setTimeout(()=>{clearInterval(t);box.classList.remove("spinning");btn.disabled=false;const a=any(d),b=any(f);$("r1").textContent=a[3];$("r2").textContent=b[3];show($("spinRes"),"حظك النهارده 🎉",[a,b])},1400);
+};
+function budget(){
+  const B=+$("bud").value;$("budV").textContent=B+" ج";
+  const c=[];drinkG()[1].forEach(a=>{c.push([a]);snacks().forEach(b=>c.push([a,b]))});snacks().forEach(a=>c.push([a]));
+  const price=x=>x.reduce((s,i)=>s+i[2],0);
+  const fit=c.filter(x=>price(x)<=B).sort((a,b)=>price(b)-price(a)||b.length-a.length||Math.random()-.5).slice(0,3);
+  $("budRes").innerHTML=fit.length?fit.map((x,k)=>`<div class="opt"><span>${x.map(i=>esc(i[3]+" "+i[1])).join(" + ")} • ${price(x)} ج</span>${SET.open?`<button class="pill" data-k="${k}">+ ضيف</button>`:""}</div>`).join(""):"<p>زوّد شوية وهتلاقي 😄</p>";
+  $("budRes").onclick=e=>{const k=e.target.dataset.k;if(k!==undefined)fit[k].forEach(i=>chg(i[0],1))};
+}
+$("bud").oninput=budget;
+banner();
+paintTheme();hello();budget();
+draw();route();
+</script>
+</body>
+</html>
